@@ -133,11 +133,32 @@ header{margin-bottom:clamp(8px,1.4vh,16px)}
 .scene .blink{animation:blink 2s steps(2) infinite}@keyframes blink{50%{opacity:.15}}
 .scene .wave{animation:wv 6s linear infinite}@keyframes wv{to{transform:translateX(-40px)}}
 @media (prefers-reduced-motion:reduce){.scene .drift,.scene .spin,.scene .glide,.scene .fly,.scene .bob,.scene .bob2,.scene .smoke,.scene .drive,.scene .scuttle,.scene .jump,.scene .blink,.scene .wave{animation:none}}
+
+/* Pengeo-style menu */
+.lbl{font:600 13px Inter;color:var(--mute);margin:0 0 8px}
+.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.hstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hs{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--mc) 8%,var(--card));border:1px solid color-mix(in srgb,var(--mc) 22%,transparent)}
+.hs .mi{margin:0;flex:none;background:var(--mc)}.hs .mi svg{stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hs b{display:block;font:700 20px/1.1 Inter}.hs small{color:var(--mute);font-size:13px}
+.mode{position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s,border-color .15s}.mode:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,24,40,.08);opacity:1}
+.mode small{display:block;color:var(--mute);font-size:14px}
+.mode.on{border-color:var(--mc);box-shadow:inset 0 0 0 1.5px var(--mc),0 8px 24px color-mix(in srgb,var(--mc) 18%,transparent);background:color-mix(in srgb,var(--mc) 6%,var(--card))}
+.mode .mi{background:var(--mc);color:#fff}.mode .mi svg{stroke:#fff}
+.deco{position:absolute;right:10px;top:10px;width:46px;height:46px;fill:var(--mc);stroke:var(--mc);opacity:.16;transform:rotate(12deg);transition:opacity .2s,transform .3s}
+.mode:hover .deco,.mode.on .deco{opacity:.32;transform:rotate(0) scale(1.08)}
+#go{min-height:52px;padding:12px 28px;font-size:17px;font-weight:600;border:0;background:var(--mc,var(--ink));color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--mc,#14171c) 35%,transparent)}
+.chips2{display:flex;gap:8px;flex-wrap:wrap}.chip2{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px}.chip2 i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:7px}.chip2 b{margin-left:6px;color:var(--mute);font-weight:500}
+.dist.title{font-size:clamp(22px,min(5vw,8vh),44px);letter-spacing:-.02em}.dist.title small{font-size:clamp(12px,1.4vw,15px)}
+.apill{position:absolute;right:12px;top:10px;display:flex;align-items:center;gap:6px;padding:5px 12px 5px 6px;border-radius:999px;background:rgba(255,255,255,.9);color:#14171c;font:600 13px Inter;box-shadow:0 4px 14px rgba(0,0,0,.12);z-index:4}
+.card .bar i{background:var(--mc,var(--acc))}.card .bar i.low{background:#e5484d}
+.apill svg{width:22px;height:22px;padding:4px;border-radius:50%;background:var(--mc);stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){.modes{grid-template-columns:minmax(0,1fr)}.mode{min-height:0}}
 </style>
 </head>
 <body>
 <div class="wrap">
- <header><h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ab0ff"/><stop offset="1" stop-color="#1d6fe0"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#lgbg)"/><path d="M0 49 Q32 42 64 49 V50 Q64 64 50 64 H14 Q0 64 0 50Z" fill="#eef6ff"/><ellipse cx="32" cy="34" rx="14" ry="16.5" fill="#1c2128"/><ellipse cx="32" cy="37.5" rx="9.5" ry="12" fill="#f7f9fb"/><circle cx="27.8" cy="25.5" r="2.2" fill="#fff"/><circle cx="36.2" cy="25.5" r="2.2" fill="#fff"/><circle cx="28.1" cy="25.8" r="1.1" fill="#1c2128"/><circle cx="35.9" cy="25.8" r="1.1" fill="#1c2128"/><path d="M28.6 29.6 L32 32.6 L35.4 29.6Z" fill="#f2a33a"/><path d="M22.5 31 Q32 37 41.5 31" stroke="#e5484d" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M25 51.5 h5 M34 51.5 h5" stroke="#f2a33a" stroke-width="2.8" stroke-linecap="round"/></svg>Penguess <span>· the rarer, the better</span></h1><div class="hr"><div class="rec" id="rec"></div><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="pl">PL</button><button type="button" data-lang="en">EN</button></div></div></header>
+ <header><h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ab0ff"/><stop offset="1" stop-color="#1d6fe0"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#lgbg)"/><path d="M0 49 Q32 42 64 49 V50 Q64 64 50 64 H14 Q0 64 0 50Z" fill="#eef6ff"/><ellipse cx="32" cy="34" rx="14" ry="16.5" fill="#1c2128"/><ellipse cx="32" cy="37.5" rx="9.5" ry="12" fill="#f7f9fb"/><circle cx="27.8" cy="25.5" r="2.2" fill="#fff"/><circle cx="36.2" cy="25.5" r="2.2" fill="#fff"/><circle cx="28.1" cy="25.8" r="1.1" fill="#1c2128"/><circle cx="35.9" cy="25.8" r="1.1" fill="#1c2128"/><path d="M28.6 29.6 L32 32.6 L35.4 29.6Z" fill="#f2a33a"/><path d="M22.5 31 Q32 37 41.5 31" stroke="#e5484d" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M25 51.5 h5 M34 51.5 h5" stroke="#f2a33a" stroke-width="2.8" stroke-linecap="round"/></svg>Penguess <span id="tagl">· the rarer, the better</span></h1><div class="hr"><div class="rec" id="rec" hidden></div><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="pl">PL</button><button type="button" data-lang="en">EN</button></div></div></header>
  <section class="scene" id="scene" aria-label="Penguin journey">
   <svg class="land" viewBox="0 0 800 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
    <defs>
@@ -322,11 +343,11 @@ header{margin-bottom:clamp(8px,1.4vh,16px)}
    <path d="M8 27 L2 24 M8 29 L1 30" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/>
   </svg>
   <div class="snow" id="snow" aria-hidden="true"><i style="left:0%;animation-delay:-0.0s;animation-duration:5s;width:2px;height:2px"></i><i style="left:53%;animation-delay:-0.7s;animation-duration:6s;width:3px;height:3px"></i><i style="left:6%;animation-delay:-1.4s;animation-duration:7s;width:4px;height:4px"></i><i style="left:59%;animation-delay:-2.1s;animation-duration:8s;width:2px;height:2px"></i><i style="left:12%;animation-delay:-2.8s;animation-duration:9s;width:3px;height:3px"></i><i style="left:65%;animation-delay:-3.5s;animation-duration:5s;width:4px;height:4px"></i><i style="left:18%;animation-delay:-4.2s;animation-duration:6s;width:2px;height:2px"></i><i style="left:71%;animation-delay:-4.9s;animation-duration:7s;width:3px;height:3px"></i><i style="left:24%;animation-delay:-5.6s;animation-duration:8s;width:4px;height:4px"></i><i style="left:77%;animation-delay:-0.3s;animation-duration:9s;width:2px;height:2px"></i><i style="left:30%;animation-delay:-1.0s;animation-duration:5s;width:3px;height:3px"></i><i style="left:83%;animation-delay:-1.7s;animation-duration:6s;width:4px;height:4px"></i><i style="left:36%;animation-delay:-2.4s;animation-duration:7s;width:2px;height:2px"></i><i style="left:89%;animation-delay:-3.1s;animation-duration:8s;width:3px;height:3px"></i><i style="left:42%;animation-delay:-3.8s;animation-duration:9s;width:4px;height:4px"></i><i style="left:95%;animation-delay:-4.5s;animation-duration:5s;width:2px;height:2px"></i><i style="left:48%;animation-delay:-5.2s;animation-duration:6s;width:3px;height:3px"></i><i style="left:1%;animation-delay:-5.9s;animation-duration:7s;width:4px;height:4px"></i><i style="left:54%;animation-delay:-0.6s;animation-duration:8s;width:2px;height:2px"></i><i style="left:7%;animation-delay:-1.3s;animation-duration:9s;width:3px;height:3px"></i><i style="left:60%;animation-delay:-2.0s;animation-duration:5s;width:4px;height:4px"></i><i style="left:13%;animation-delay:-2.7s;animation-duration:6s;width:2px;height:2px"></i><i style="left:66%;animation-delay:-3.4s;animation-duration:7s;width:3px;height:3px"></i><i style="left:19%;animation-delay:-4.1s;animation-duration:8s;width:4px;height:4px"></i><i style="left:72%;animation-delay:-4.8s;animation-duration:9s;width:2px;height:2px"></i><i style="left:25%;animation-delay:-5.5s;animation-duration:5s;width:3px;height:3px"></i></div>
-  <div class="dist"><span id="dm">0 pts</span><small id="bname">Glacier</small></div>
+  <div class="dist" id="distb"><span id="dm">0 pts</span><small id="bname">Glacier</small></div><div class="apill" id="apill" hidden></div>
   <div class="flash" id="flash">Brrr!</div>
  </section>
  <main class="card" id="stage" aria-live="polite"></main>
- <p class="rec" style="text-align:center;margin:10px 0 0;opacity:.6">wersja 7.12 · nowe krajobrazy</p>
+ <p class="rec" style="text-align:center;margin:10px 0 0;opacity:.6">wersja 8.12 · wygląd jak Pengeo</p>
  <p class="credit">English word list: <a href="https://www.npmjs.com/package/an-array-of-english-words">an-array-of-english-words</a> (MIT). Categories: <a href="https://wordnet.princeton.edu/">WordNet 3.1</a> (Princeton) and <a href="https://www.npmjs.com/package/all-the-cities">all-the-cities</a> (GeoNames, CC BY 4.0). Polish–English dictionary: <a href="https://www.npmjs.com/package/@langle/en-pl">@langle/en-pl</a>, from Wikisłownik, Wiktionary, plWordNet and Wikidata, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
 </div>
 <script>
@@ -522,7 +543,7 @@ const BIOMES=['Glacier','Forest','River valley','Mountain village','City','Beach
 function chase(){const p=S?S.pts:0,b=p<=0?0:Math.min(Math.floor((p-1)/100),6),inb=b===6?Math.min((p-600)/300,1):(p-(b===0?0:b*100))/100;
  document.querySelectorAll('.bio').forEach(g=>g.classList.toggle('on',+g.dataset.b===b));const sn=$('snow');if(sn)sn.classList.toggle('on',b===0||b===1||b===3);
  const pg=$('peng');pg.style.left=(6+Math.max(0,Math.min(inb,1))*72)+'%';pg.style.bottom=(b===6?'22%':b===5?'21%':'20%');
- $('dm').textContent=fmt(p)+' '+(typeof LANG!=='undefined'?LANGS[LANG].pts:'pts');$('bname').textContent=BIOMES[b]}
+ $('dm').textContent=fmt(p)+' '+(typeof LANG!=='undefined'?LANGS[LANG].pts:'pts');$('bname').textContent=BIOMES[b];if(typeof titleSet==='function'){titleSet();pillSet()}}
 
 const FISH='<svg viewBox="0 0 60 30" width="100%" height="100%"><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset=".55" stop-color="#f0b72f"/><stop offset="1" stop-color="#c98a12"/></linearGradient></defs><g transform="translate(60 0) scale(-1 1)"><path d="M6 15 Q22 2 40 9 L52 3 L49 15 L52 27 L40 21 Q22 28 6 15Z" fill="url(#fg)" stroke="#b07a0e" stroke-width="1.2"/><path d="M24 8 Q28 15 24 22" stroke="#d9a021" stroke-width="1.4" fill="none"/><circle cx="13" cy="13" r="1.8" fill="#3a2a05"/><path d="M30 10 L34 6 M33 12 L38 9" stroke="#fff3c4" stroke-width="1.2" stroke-linecap="round"/></g></svg>';
 const FLAKE='<svg viewBox="0 0 40 40" width="100%" height="100%"><g stroke="#9cc9e6" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M20 3V37M5.3 11.5L34.7 28.5M5.3 28.5L34.7 11.5"/><path d="M20 9l-4-4M20 9l4-4M20 31l-4 4M20 31l4 4M9.6 14.5l-5.3 1.1M9.6 14.5l-1.6-5.2M30.4 25.5l5.3-1.1M30.4 25.5l1.6 5.2M9.6 25.5l-1.6 5.2M9.6 25.5l-5.3-1.1M30.4 14.5l1.6-5.2M30.4 14.5l5.3 1.1"/></g><circle cx="20" cy="20" r="2.6" fill="#cfe6f5"/></svg>';
@@ -603,14 +624,20 @@ function applyLang(){const D=L();T.forEach((x,i)=>x.n=D.tiers[i]);BIOMES.splice(
  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));showRec();chase()}
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;cfg.lang=LANG;ls.set('ga-cfg',cfg);applyLang();
  if(!S)menu();else if(S.fin)finish();else if(!S.done&&S.cur!=null){const q=document.querySelector('.q');if(q)q.textContent=qText(P[S.cur])}});
+
+const MC={heist:'#1f6feb',pursuit:'#e8577d'};
+const MICO={heist:'<path d="M5 21V4m0 0h11l-2 3.5 2 3.5H5"/>',pursuit:'<path d="M7 8c-3 0-4.5 2-4.5 4s1.5 4 4.5 4c4 0 6-8 10-8 3 0 4.5 2 4.5 4s-1.5 4-4.5 4c-4 0-6-8-10-8z"/>'};
+const MDECO={heist:'<path d="M8 32V4h18l-4 6 4 6H8"/>',pursuit:'<circle cx="17" cy="17" r="13" fill="none" stroke-width="3"/><path d="M17 9v8l6 4" fill="none" stroke-width="3" stroke-linecap="round"/>'};
+const PGT={en:{sub:'Trivia where rare answers win',modeL:'Mode',zones:'Point zones',hs:['prompts','answers','landscapes','your best']},pl:{sub:'Trivia, w której wygrywają rzadkie odpowiedzi',modeL:'Tryb',zones:'Strefy punktowe',hs:['pytań','odpowiedzi','krain do odkrycia','Twój rekord']}};
+function pillSet(){const st=$('stage');if(st)st.style.setProperty('--mc',MC[S?S.mode:cfg.mode]);const a=$('apill');if(!a)return;const m=S?S.mode:cfg.mode;a.style.setProperty('--mc',MC[m]);a.innerHTML=`<svg viewBox="0 0 24 24">${MICO[m]}</svg>${m==='heist'?L().journey:L().endless}`;a.hidden=false}
+function titleSet(){const tg=$('tagl');if(tg)tg.textContent=LANG==='pl'?'· im rzadziej, tym lepiej':'· the rarer, the better';const d=$('distb');if(!d)return;if(!S){d.classList.add('title');$('dm').textContent='Penguess';$('bname').textContent=PGT[LANG].sub}else d.classList.remove('title')}
 function menu(){clearInterval(timer);S=null;gap=1;chase();
- stage.innerHTML=`<p class="q">${L().intro}</p>
- <p class="hint" style="margin:0">${L().introLong(P.filter(okLang).length,fmt(P.filter(okLang).reduce((a,p)=>a+p.n,0)))}</p>
- <div class="modes"><button class="mode ${cfg.mode==='heist'?'on':''}" data-m="heist"><span class="mi"><svg viewBox="0 0 24 24"><path d="M5 21V4m0 0h11l-2 3.5 2 3.5H5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><b>${L().journey}</b>${L().journeyD}</button>
- <button class="mode ${cfg.mode==='pursuit'?'on':''}" data-m="pursuit"><span class="mi"><svg viewBox="0 0 24 24"><path d="M7 8c-3 0-4.5 2-4.5 4s1.5 4 4.5 4c4 0 6-8 10-8 3 0 4.5 2 4.5 4s-1.5 4-4.5 4c-4 0-6-8-10-8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><b>${L().endless}</b>${L().endlessD}</button></div>
- 
- ${chips()}
- <div><button id="go">${L().start}</button></div>`;
+ const nq=P.filter(okLang),G=PGT[LANG],bst=Math.max(best.heist||0,best.pursuit||0),HI=['<path d="M9 9a3 3 0 1 1 4 2.8c-.8.4-1 1-1 1.7V15M12 18h.01"/><circle cx="12" cy="12" r="9"/>','<path d="M4 6h16M4 12h16M4 18h10"/>','<path d="M3 18l5-7 4 4 3-5 6 8z"/>','<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>'];
+ stage.innerHTML=`<div class="hstats">${[[fmt(nq.length),'#e5484d'],[fmt(nq.reduce((a,p)=>a+p.n,0)),'#0f9f8f'],[7,'#8b5cf6'],[fmt(bst),'#e8930c']].map(([n,c],i)=>`<div class="hs" style="--mc:${c}"><span class="mi"><svg viewBox="0 0 24 24">${HI[i]}</svg></span><div><b>${n}</b><small>${G.hs[i]}</small></div></div>`).join('')}</div>
+ <div><p class="lbl">${G.modeL}</p><div class="modes">${['heist','pursuit'].map(m=>`<button class="mode ${cfg.mode===m?'on':''}" data-m="${m}" style="--mc:${MC[m]}"><svg class="deco" viewBox="0 0 34 34" aria-hidden="true">${MDECO[m]}</svg><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${MICO[m]}</svg></span><b>${m==='heist'?L().journey:L().endless}</b><small>${m==='heist'?L().journeyD:L().endlessD}</small></button>`).join('')}</div></div>
+ <div><p class="lbl">${G.zones}</p><div class="chips2">${T.map(x=>`<span class="chip2" style="--c:${x.c}"><i></i>${x.n}<b>${x.p}</b></span>`).join('')}</div></div>
+ <div><button id="go" style="--mc:${MC[cfg.mode]}">${L().start}</button></div>`;
+ pillSet();titleSet();
  stage.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{cfg.mode=b.dataset.m;ls.set('ga-cfg',cfg);menu()});
  
  $('go').onclick=start;$('go').focus()}
